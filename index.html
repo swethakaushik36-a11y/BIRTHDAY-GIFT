@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758f,#845ef7,#4dabf7);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    text-align:center;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    z-index:10;
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    font-size:2.4rem;
+    margin-bottom:10px;
+    animation:pop 1.5s infinite alternate;
+}
+
+@keyframes pop{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+.name{
+    font-size:2rem;
+    color:#fff9c4;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:1rem;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    background:white;
+    color:#ff4081;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+.footer{
+    margin-top:20px;
+    font-size:.9rem;
+    opacity:.9;
+}
+
+@media(max-width:480px){
+
+h1{
+    font-size:2rem;
+}
+
+.name{
+    font-size:1.6rem;
+}
+
+.message{
+    font-size:.95rem;
+}
+
+button{
+    width:100%;
+}
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<div class="name">Your Name ❤️</div>
+
+<p class="message">
+May your birthday be filled with love, laughter,
+endless happiness, and unforgettable memories.
+May all your dreams come true and may every
+new day bring you success and joy.
+Have the most amazing birthday ever! 🎂✨
+</p>
+
+<button onclick="celebrate()">
+🎁 Celebrate
+</button>
+
+<div class="footer">
+Made with ❤️
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+
+let pieces=[];
+
+function random(min,max){
+return Math.random()*(max-min)+min;
+}
+
+class Confetti{
+
+constructor(){
+
+this.x=random(0,canvas.width);
+this.y=random(-canvas.height,0);
+
+this.r=random(4,10);
+
+this.d=random(2,8);
+
+this.color=`hsl(${Math.random()*360},100%,60%)`;
+
+this.tilt=random(-10,10);
+
+this.tiltAngle=0;
+
+this.speed=random(2,5);
+
+}
+
+draw(){
+
+ctx.beginPath();
+
+ctx.lineWidth=this.r;
+
+ctx.strokeStyle=this.color;
+
+ctx.moveTo(this.x+this.tilt,this.y);
+
+ctx.lineTo(this.x,this.y+this.tilt+this.r);
+
+ctx.stroke();
+
+}
+
+update(){
+
+this.y+=this.speed;
+
+this.tilt=Math.sin(this.tiltAngle+=0.08)*15;
+
+if(this.y>canvas.height){
+
+this.y=-20;
+
+this.x=random(0,canvas.width);
+
+}
+
+this.draw();
+
+}
+
+}
+
+for(let i=0;i<250;i++){
+
+pieces.push(new Confetti());
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>p.update());
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+function celebrate(){
+
+for(let i=0;i<100;i++){
+
+pieces.push(new Confetti());
+
+}
+
+const btn=document.querySelector("button");
+
+btn.innerHTML="🎉 Enjoy Your Day!";
+
+btn.style.background="#FFD54F";
+
+btn.style.color="#d81b60";
+
+}
+</script>
+
+</body>
+</html>
